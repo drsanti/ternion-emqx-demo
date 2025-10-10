@@ -1,4 +1,4 @@
-# TERNION MQTT Demo# TERNION AI Digital Twins - MQTT Client for Beginners
+# TERNION MQTT Demo for Beginners
 
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)🚀 **A beginner-friendly MQTT client project for learning IoT concepts and digital twin development.**
 
