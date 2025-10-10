@@ -60,6 +60,97 @@ ternion-emqx-demo/
 └── README.md                 # This documentation
 ```
 
+## 🏗️ System Architecture
+
+```mermaid
+graph TB
+    subgraph "MQTT Broker (EMQX)"
+        B[EMQX Broker<br/>Port 1883]
+        D[Dashboard<br/>Port 18083]
+    end
+
+    subgraph "Console Application"
+        C1[Main Menu]
+        C2[Basic Connection]
+        C3[Simple Publisher]
+        C4[Simple Subscriber]
+        C5[IoT Sensor Simulator]
+    end
+
+    subgraph "GUI Application"
+        G1[Connection Manager]
+        G2[Real-time Dashboard]
+        G3[Sensor Cards]
+        G4[Activity Logger]
+    end
+
+    subgraph "MQTT Topics"
+        T1[ternion/sensors/data/+/+]
+        T2[ternion/control]
+        T3[ternion/status]
+    end
+
+    subgraph "Simulated IoT Devices"
+        S1[🌡️ Temperature Sensors]
+        S2[💧 Humidity Sensors]
+        S3[🔆 Light Sensors]
+        S4[🚶 Motion Sensors]
+        S5[📊 Pressure Sensors]
+    end
+
+    %% Connections
+    C5 --> S1
+    C5 --> S2
+    C5 --> S3
+    C5 --> S4
+    C5 --> S5
+
+    S1 --> T1
+    S2 --> T1
+    S3 --> T1
+    S4 --> T1
+    S5 --> T1
+
+    C2 -.-> B
+    C3 --> B
+    C4 --> B
+    C5 --> B
+
+    G1 --> B
+    G2 --> B
+    G3 --> B
+    G4 --> B
+
+    T1 --> B
+    T2 --> B
+    T3 --> B
+
+    B --> G2
+    B --> G3
+    B --> C4
+
+    %% Styling
+    classDef broker fill:#e1f5fe
+    classDef console fill:#f3e5f5
+    classDef gui fill:#e8f5e8
+    classDef sensors fill:#fff3e0
+    classDef topics fill:#fce4ec
+
+    class B,D broker
+    class C1,C2,C3,C4,C5 console
+    class G1,G2,G3,G4 gui
+    class S1,S2,S3,S4,S5 sensors
+    class T1,T2,T3 topics
+```
+
+### Data Flow
+
+1. **Sensor Simulation**: Console app simulates 8 different IoT sensor types
+2. **Data Publishing**: Sensors publish JSON data to hierarchical MQTT topics
+3. **Broker Management**: EMQX broker handles message routing and client connections
+4. **Real-time Monitoring**: GUI app subscribes to topics and displays live data
+5. **Interactive Learning**: Console examples demonstrate MQTT concepts step-by-step
+
 ## 🔧 Prerequisites
 
 ### Required Software
