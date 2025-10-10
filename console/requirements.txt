@@ -1,0 +1,16 @@
+# MQTT Client Dependencies for Beginners
+# Core MQTT library
+paho-mqtt==2.1.0
+
+# Environment variable management
+python-dotenv==1.1.1
+
+# Table formatting
+prettytable==3.10.0
+
+# Optional: Enhanced console output
+colorama==0.4.6
+
+# Optional: Data analysis (uncomment if needed)
+# pandas==2.0.3
+# matplotlib==3.7.1
