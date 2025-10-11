@@ -33,19 +33,41 @@ This project provides simple, well-documented examples to help you understand MQ
 # Clone the repository
 git clone https://github.com/drsanti/ternion-emqx-demo.git
 cd ternion-emqx-demo
+```
 
-# Start MQTT broker (Docker)
+### Start MQTT broker (Docker)
+
+```bash
 docker run -d --name ternion-emqx -p 1883:1883 -p 18083:18083 drsanti/emqx:latest
+```
 
-# Run console application
+### Run console application
+
+```bash
 cd console
+# Create and activate virtual environment
+python -m venv console_env
+# Windows:
+console_env\Scripts\activate
+# Linux/macOS:
+# source console_env/bin/activate
+
 pip install -r requirements.txt
 python main.py
+```
 
-# Run GUI application (separate terminal)
+### Run GUI application (separate terminal)
+
+```bash
 cd gui
-.\flet_env\Scripts\activate    # Windows
-source ./flet_env/bin/activate # Linux/macOS
+# Create and activate virtual environment (if not already created)
+python -m venv flet_env
+# Windows:
+flet_env\Scripts\activate
+# Linux/macOS:
+# source flet_env/bin/activate
+
+pip install -r requirements.txt
 python main.py
 ```
 
