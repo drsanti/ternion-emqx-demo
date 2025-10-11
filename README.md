@@ -52,6 +52,11 @@ console_env\Scripts\activate
 # Linux/macOS:
 # source console_env/bin/activate
 
+# Copy and configure environment variables
+copy .env.example .env
+# Linux/macOS: cp .env.example .env
+# Edit .env file with your MQTT broker settings
+
 pip install -r requirements.txt
 python main.py
 ```
@@ -66,6 +71,11 @@ python -m venv flet_env
 flet_env\Scripts\activate
 # Linux/macOS:
 # source flet_env/bin/activate
+
+# Copy and configure environment variables
+copy .env.example .env
+# Linux/macOS: cp .env.example .env
+# Edit .env file with your MQTT broker settings
 
 pip install -r requirements.txt
 python main.py
